@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,
+initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+    <h1>pic of spiderman</h1>
+    <h2>pic of spiderman girlfriend</h2>
+    <img src="https://in.pinterest.com/tshmdpo20/spiderman-pics/" 
+    alt="spiderman image" height="123">
+    <br>
+    <img src="https://in.pinterest.com/pin/avengersmarvel-d--9570217947897013/"
+    alt="spiderman girlfriend" height="123">
+    <br>
+    <big> hi am krishna and i am not big enough </big>
+    <br>
+    <small> and you know i am small</small>
+    <hr>
+    see there is line above
+    <br>
+    H<sub>2</sub>O
+    <br>
+    ax<sup>2</sup>+bx<sup>2</sup>+cx<sup>2</sup>
+    <pre>
+        1. krishna   vs   nikhil
+        2. siddu     vs   preamsai
+    </pre>
+
+
+</body>
+</html>
