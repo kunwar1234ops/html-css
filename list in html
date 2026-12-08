@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,
+initial-scale=1.0">
+<title>Document</title>
+<style>
+    
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a5f;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+    background-color: #1565c0;
+    color: white;
+}
+
+th, td {
+    padding: 16px 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #eaf2fb;
+}
+
+tbody tr:hover {
+    background-color: #cfe2ff;
+    transition: 0.3s;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+</style>
+</head>
+<body>
+    <h1>table in html</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>NAME</th>
+                <th>ROLE</th>
+                <th>SALARY</th>
+            </tr>
+            
+        </thead>
+        <tbody>
+            <tr>
+            <td>krishna</td>
+            <td>developer</td>
+            <td>$10000000</td>
+            </tr>
+            <tr>
+                <td>govinda</td>
+                <td>developer</td>
+                <td>$130</td>
+            </tr>
+            <tr>
+                <td>siddu</td>
+                <td>hacker</td>
+                <td>$10000000</td>
+            </tr>
+            <tr>
+            <td>nikhil</td>
+            <td>scincetist</td>
+            <td>$10000000</td>
+            </tr>
+            <tr>
+                <td>thank</td>
+                <td colspan="2">you</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
