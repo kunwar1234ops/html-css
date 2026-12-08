@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,
+initial-scale=1.0">
+<title>video html</title>
+</head>
+<body>
+    <!---for mp4 type of video--->
+    <video width="450" autoplay mute loop>
+        <source src="https://www.youtube.com/embed/ScMzIvxBSi4" type="youtube video">
+        your browser doesnot suport the video
+    </video>
+    <iframe 
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/ScMzIvxBSi4"
+        title="YouTube video"
+        allowfullscreen>
+    </iframe>
+
+
+</body>
+</html>
