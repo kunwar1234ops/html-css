@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,
+initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+    <h1>
+        your favorite  website 
+    </h1>
+    <a href="https://www.google.com"target="_blank">google</a>
+    <a href="https://www.facebook.com"target="_blank">facebook</a>
+    <a href="https://www.linkedin.com"target="_blank">linkedin</a>
+    <a href="https://www.youtube.com"target="_blank">youtube</a>
+    <a href="https://www.instagram.com"target="_blank">instagram</a>
+
+
+</body>
+</html>
