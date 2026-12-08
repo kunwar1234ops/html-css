@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>travelbook.com</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+    
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(120deg, #023e8a, #00b4d8);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+/* Main container */
+
+main {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #023e8a;
+    margin-bottom: 25px;
+}
+
+/* Video */
+
+.video {
+    margin-bottom: 25px;
+}
+
+iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Form */
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label,
+.field p {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input:not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #0077b6;
+    box-shadow: 0 0 5px #90e0ef;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input[type="radio"] {
+    accent-color: #0077b6;
+}
+
+/* Button */
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #0077b6;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #023e8a;
+    transform: translateY(-2px);
+}
+
+/* Image gallery */
+
+.gallery {
+    padding: 35px 5%;
+}
+
+.images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.images img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.images img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+
+footer {
+    background: #023e8a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    main {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    iframe {
+        height: 210px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <header>
+        <h1>TravelBook</h1>
+        <p>Explore the world, create memories!</p>
+    </header>
+
+    <main>
+        <h2>Book Your Travel</h2>
+
+        <div class="video">
+            <iframe
+                src="https://www.youtube.com/embed/ScMzIvxBSi4"
+                title="Travel video"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <form>
+            <div class="field">
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Enter your name" required>
+            </div>
+
+            <div class="field">
+                <label for="age">Age</label>
+                <input id="age" type="number" placeholder="Enter your age">
+            </div>
+
+            <div class="field">
+                <label for="dob">Date of Birth</label>
+                <input id="dob" type="date">
+            </div>
+
+            <div class="field">
+                <label for="ph">Phone Number</label>
+                <input id="ph" type="tel" placeholder="Enter your phone number">
+            </div>
+
+            <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                    <option value="" disabled selected>Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <p>Select your ticket standard</p>
+
+                <div class="radio-group">
+                    <input id="basic_ticket" type="radio" name="ticket" value="basic">
+                    <label for="basic_ticket">Basic</label>
+
+                    <input id="medium_ticket" type="radio" name="ticket" value="medium">
+                    <label for="medium_ticket">Medium</label>
+
+                    <input id="vip_ticket" type="radio" name="ticket" value="vip">
+                    <label for="vip_ticket">VIP</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="comment">Your Message</label>
+                <textarea id="comment" placeholder="Enter your comment" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </main>
+
+    <section class="gallery">
+        <h2>Explore Beautiful Destinations</h2>
+
+        <div class="images">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800" alt="Mountains">
+
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Mountain lake">
+
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Beautiful nature">
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 TravelBook | Explore the World</p>
+    </footer>
+
+</body>
+</html>
