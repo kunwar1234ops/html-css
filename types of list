@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,
+initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+    <h1>
+        <b>list in html</b>
+    </h1>
+    <h2>
+        steps to make coffee
+    </h2>
+    <ol>
+        <li>take water</li>
+        <li>put coffee powder</li>
+        <li>put milk</li>
+        <li>put sugar</li>
+    </ol>
+    <h2>steps to make tea</h2>
+    <ul>
+        <li>put water</li>
+        <li>put tea powder</li>
+        <li>put milk</li>
+        <li>put sugar</li>
+        
+    </ul>
+    <h2>programming language</h2>
+    <dl>
+        <dt>python</dt>
+        <dd>python is the modrean programming language which helps the new programmer to understand about the programming.</dd>
+    </dl>
+    
+
+
+</body>
+</html>
