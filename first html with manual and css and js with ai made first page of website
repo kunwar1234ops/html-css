@@ -1,0 +1,559 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Zomato - Order Online</title>  <style>  
+  
+/* RESET */  
+* {  
+    margin: 0;  
+    padding: 0;  
+    box-sizing: border-box;  
+}  
+  
+body {  
+    font-family: Arial, sans-serif;  
+    background: #ffffff;  
+}  
+  
+/* HEADER */  
+header {  
+    width: 100%;  
+    min-height: 85px;  
+    padding: 12px 8%;  
+    display: flex;  
+    justify-content: space-between;  
+    align-items: center;  
+    background: white;  
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);  
+}  
+  
+.logo img {  
+    width: 150px;  
+    height: auto;  
+}  
+  
+header ul {  
+    display: flex;  
+    align-items: center;  
+    gap: 35px;  
+    list-style: none;  
+}  
+  
+header ul li a {  
+    text-decoration: none;  
+    color: #333;  
+    font-size: 16px;  
+    transition: 0.3s;  
+}  
+  
+header ul li a:hover {  
+    color: #e23744;  
+}  
+  
+/* MAIN BANNER */  
+main {  
+    min-height: 550px;  
+    width: 100%;  
+  
+    background-image:  
+        linear-gradient(rgba(0,0,0,0.52), rgba(0,0,0,0.52)),  
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");  
+  
+    background-size: cover;  
+    background-position: center;  
+    background-repeat: no-repeat;  
+  
+    display: flex;  
+    justify-content: center;  
+    align-items: center;  
+    text-align: center;  
+    padding: 40px 15px;  
+}  
+  
+.main-content {  
+    width: 100%;  
+    display: flex;  
+    flex-direction: column;  
+    align-items: center;  
+    gap: 25px;  
+}  
+  
+/* MAIN LOGO */  
+.main-logo {  
+    width: 150px;  
+    height: 80px;  
+    object-fit: contain;  
+  
+    background: white;  
+    padding: 15px 20px;  
+    border-radius: 14px;  
+  
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);  
+    transition: 0.3s ease;  
+}  
+  
+.main-logo:hover {  
+    transform: scale(1.06);  
+}  
+  
+/* MAIN HEADING */  
+main p {  
+    color: white;  
+    font-size: 35px;  
+    font-weight: bold;  
+    max-width: 800px;  
+    line-height: 1.4;  
+    text-shadow: 2px 3px 8px black;  
+}  
+  
+/* SEARCH BOX */  
+.search-box {  
+    width: 550px;  
+    max-width: 95%;  
+  
+    display: flex;  
+    align-items: center;  
+  
+    background: white;  
+    border-radius: 12px;  
+    padding: 0 18px;  
+  
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);  
+}  
+  
+.search-box span {  
+    font-size: 28px;  
+    color: #e23744;  
+    margin-right: 12px;  
+}  
+  
+.search-box input {  
+    width: 100%;  
+    padding: 19px 5px;  
+    border: none;  
+    outline: none;  
+    background: transparent;  
+    font-size: 16px;  
+}  
+  
+.search-box:focus-within {  
+    box-shadow: 0 0 0 3px rgba(226,55,68,0.4);  
+}  
+  
+/* RESTAURANT SECTION */  
+.restaurant-section {  
+    padding: 55px 8%;  
+    background: #fff;  
+}  
+  
+.restaurant-section h2 {  
+    font-size: 28px;  
+    color: #222;  
+    margin-bottom: 10px;  
+}  
+  
+.restaurant-section > p {  
+    color: #777;  
+    margin-bottom: 30px;  
+}  
+  
+.restaurant-cards {  
+    display: grid;  
+    grid-template-columns: repeat(3, 1fr);  
+    gap: 25px;  
+}  
+  
+.restaurant-card {  
+    border: 1px solid #eee;  
+    border-radius: 14px;  
+    overflow: hidden;  
+    background: white;  
+    transition: 0.3s ease;  
+}  
+  
+.restaurant-card:hover {  
+    transform: translateY(-6px);  
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);  
+}  
+  
+.restaurant-card img {  
+    width: 100%;  
+    height: 190px;  
+    object-fit: cover;  
+}  
+  
+.restaurant-card h3 {  
+    padding: 15px 15px 8px;  
+    color: #333;  
+    font-size: 19px;  
+}  
+  
+.restaurant-card p {  
+    padding: 0 15px 18px;  
+    color: #777;  
+    font-size: 14px;  
+}  
+  
+/* FOOTER */  
+footer {  
+    background: #e23744;  
+    color: white;  
+    text-align: center;  
+    padding: 22px;  
+    font-size: 15px;  
+}  
+  
+/* TABLET */  
+@media (max-width: 768px) {  
+    header {  
+        padding: 15px 4%;  
+    }  
+  
+    header ul {  
+        gap: 15px;  
+    }  
+  
+    header ul li a {  
+        font-size: 14px;  
+    }  
+  
+    main p {  
+        font-size: 28px;  
+    }  
+  
+    .restaurant-cards {  
+        grid-template-columns: repeat(2, 1fr);  
+    }  
+}  
+  
+/* MOBILE */  
+@media (max-width: 600px) {  
+    header {  
+        flex-direction: column;  
+        gap: 18px;  
+    }  
+  
+    .logo img {  
+        width: 125px;  
+    }  
+  
+    header ul {  
+        justify-content: center;  
+        flex-wrap: wrap;  
+        gap: 15px;  
+    }  
+  
+    main {  
+        min-height: 450px;  
+    }  
+  
+    main p {  
+        font-size: 24px;  
+    }  
+  
+    .main-logo {  
+        width: 130px;  
+        height: 70px;  
+    }  
+  
+    .search-box {  
+        width: 100%;  
+    }  
+  
+    .search-box input {  
+        font-size: 14px;  
+    }  
+  
+    .restaurant-section {  
+        padding: 35px 5%;  
+    }  
+  
+    .restaurant-cards {  
+        grid-template-columns: 1fr;  
+    }  
+}  
+  
+</style>  </head>  <body>  <header>  
+    <div class="logo">  
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Zomato_logo.png"  
+             alt="Zomato Logo">  
+    </div>  <ul>  
+    <li><a href="#">Investor Relations</a></li>  
+    <li><a href="#">Add Restaurant</a></li>  
+    <li><a href="#">Login</a></li>  
+    <li><a href="#">Sign Up</a></li>  
+</ul>
+
+</header>  <!-- MAIN BANNER -->  <main>  
+    <div class="main-content">  <img class="main-logo"  
+         src="https://upload.wikimedia.org/wikipedia/commons/7/75/Zomato_logo.png"  
+         alt="Zomato Logo">  
+
+    <p>Discover the best food and drinks in Hanumangarh</p>  
+
+    <div class="search-box">  
+        <span>⌕</span>  
+        <input type="text"  
+               placeholder="Search for restaurant, cuisine or a dish">  
+    </div>  
+
+</div>
+
+</main>  <!-- RESTAURANT SECTION -->  <section class="restaurant-section">  <h2>Popular restaurants in Hanumangarh</h2>  
+<p>Explore some popular food choices.</p>  
+
+<div class="restaurant-cards">  
+
+    <div class="restaurant-card">  
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"  
+             alt="Burger">  
+        <h3>Burger & Fast Food</h3>  
+        <p>Delicious burgers and quick bites.</p>  
+    </div>  
+
+    <div class="restaurant-card">  
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591"  
+             alt="Pizza">  
+        <h3>Pizza Corner</h3>  
+        <p>Enjoy cheesy and tasty pizzas.</p>  
+    </div>  
+
+    <div class="restaurant-card">  
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"  
+             alt="Restaurant">  
+        <h3>Family Restaurants</h3>  
+        <p>Discover places for family dining.</p>  
+    </div>  
+
+</div>
+
+</section>  <footer>  
+    Copyright &copy; 2026 | All Rights Reserved  
+</footer>  
+<script>  document.addEventListener("DOMContentLoaded", () => {
+
+// =================================  
+// 1. MAIN LOGO ANIMATION  
+// =================================  
+
+const logo = document.querySelector(".main-logo");  
+
+if (logo) {  
+    logo.animate(  
+        [  
+            {  
+                opacity: 0,  
+                transform: "perspective(600px) rotateX(60deg) scale(0.5)"  
+            },  
+            {  
+                opacity: 1,  
+                transform: "perspective(600px) rotateX(-8deg) scale(1.08)",  
+                offset: 0.7  
+            },  
+            {  
+                opacity: 1,  
+                transform: "perspective(600px) rotateX(0) scale(1)"  
+            }  
+        ],  
+        {  
+            duration: 1300,  
+            easing: "cubic-bezier(.2,.8,.2,1)",  
+            fill: "both"  
+        }  
+    );  
+}  
+
+
+// =================================  
+// 2. MAIN HEADING ANIMATION  
+// =================================  
+
+const heading = document.querySelector("main p");  
+
+if (heading) {  
+    heading.animate(  
+        [  
+            {  
+                opacity: 0,  
+                transform: "translateY(45px)",  
+                filter: "blur(10px)"  
+            },  
+            {  
+                opacity: 1,  
+                transform: "translateY(0)",  
+                filter: "blur(0)"  
+            }  
+        ],  
+        {  
+            duration: 1100,  
+            delay: 350,  
+            easing: "ease-out",  
+            fill: "both"  
+        }  
+    );  
+}  
+
+
+// =================================  
+// 3. SEARCH BAR ENTRANCE  
+// =================================  
+
+const searchBox = document.querySelector(".search-box");  
+
+if (searchBox) {  
+    searchBox.animate(  
+        [  
+            {  
+                opacity: 0,  
+                transform: "translateY(35px) scale(0.92)"  
+            },  
+            {  
+                opacity: 1,  
+                transform: "translateY(0) scale(1)"  
+            }  
+        ],  
+        {  
+            duration: 1000,  
+            delay: 650,  
+            easing: "cubic-bezier(.2,.8,.2,1)",  
+            fill: "both"  
+        }  
+    );  
+}  
+
+
+// =================================  
+// 4. RESTAURANT CARD REVEAL  
+// =================================  
+
+const cards = document.querySelectorAll(".restaurant-card");  
+
+const cardObserver = new IntersectionObserver((entries, observer) => {  
+
+    entries.forEach(entry => {  
+
+        if (entry.isIntersecting) {  
+
+            const card = entry.target;  
+
+            card.animate(  
+                [  
+                    {  
+                        opacity: 0,  
+                        transform: "translateY(55px) scale(0.94)"  
+                    },  
+                    {  
+                        opacity: 1,  
+                        transform: "translateY(0) scale(1)"  
+                    }  
+                ],  
+                {  
+                    duration: 850,  
+                    easing: "cubic-bezier(.2,.8,.2,1)",  
+                    fill: "both"  
+                }  
+            );  
+
+            observer.unobserve(card);  
+        }  
+
+    });  
+
+}, {  
+    threshold: 0.15  
+});  
+
+cards.forEach(card => cardObserver.observe(card));  
+
+
+// =================================  
+// 5. RESTAURANT IMAGE HOVER EFFECT  
+// =================================  
+
+document.querySelectorAll(".restaurant-card img").forEach(image => {  
+
+    image.style.transition = "transform 0.7s cubic-bezier(.2,.8,.2,1)";  
+
+    image.addEventListener("mouseenter", () => {  
+        image.style.transform = "scale(1.10)";  
+    });  
+
+    image.addEventListener("mouseleave", () => {  
+        image.style.transform = "scale(1)";  
+    });  
+
+});  
+
+
+// =================================  
+// 6. HEADER SCROLL EFFECT  
+// =================================  
+
+const header = document.querySelector("header");  
+
+window.addEventListener("scroll", () => {  
+
+    if (window.scrollY > 50) {  
+        header.style.background = "rgba(255,255,255,0.95)";  
+        header.style.boxShadow = "0 5px 25px rgba(0,0,0,0.12)";  
+    } else {  
+        header.style.background = "#ffffff";  
+        header.style.boxShadow = "0 3px 15px rgba(0,0,0,0.08)";  
+    }  
+
+});  
+
+
+// =================================  
+// 7. SEARCH BAR INTERACTION  
+// =================================  
+
+const searchInput = document.querySelector(".search-box input");  
+
+if (searchInput) {  
+
+    searchInput.addEventListener("focus", () => {  
+        searchBox.style.transform = "scale(1.025)";  
+        searchBox.style.boxShadow = "0 10px 35px rgba(226,55,68,0.25)";  
+    });  
+
+    searchInput.addEventListener("blur", () => {  
+        searchBox.style.transform = "scale(1)";  
+        searchBox.style.boxShadow = "0 8px 25px rgba(0,0,0,0.25)";  
+    });  
+
+}  
+
+
+// =================================  
+// 8. SMOOTH SCROLLING  
+// =================================  
+
+document.documentElement.style.scrollBehavior = "smooth";  
+
+
+// =================================  
+// 9. MAIN LOGO FLOATING EFFECT  
+// =================================  
+
+if (logo) {  
+    logo.animate(  
+        [  
+            { transform: "translateY(0)" },  
+            { transform: "translateY(-7px)" },  
+            { transform: "translateY(0)" }  
+        ],  
+        {  
+            duration: 3000,  
+            iterations: Infinity,  
+            easing: "ease-in-out"  
+        }  
+    );  
+}
+
+});
+
+</script>  </body>  
+</html>  
+creat the updated css for makeing logo of zomato little big as requried and back ground of zomato logo is white is there that you remove and kepp good one
