@@ -1,0 +1,840 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Your Name | Portfolio</title>  
+    <style>  /* GENERAL */
+
+- {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 90px;
+}
+
+body {
+background: #050505;
+color: #fff;
+font-family: 'Poppins', sans-serif;
+overflow-x: hidden;
+}
+
+:root {
+--gold: #f2bd59;
+--black: #050505;
+--grey: #aaa;
+--card: #141414;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+.section {
+width: 88%;
+max-width: 1150px;
+margin: auto;
+padding: 100px 0;
+}
+
+/* HEADER */
+.header {
+position: sticky;
+top: 0;
+z-index: 100;
+width: 100%;
+min-height: 75px;
+padding: 15px 6%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+background: rgba(5,5,5,.95);
+border-bottom: 1px solid #222;
+backdrop-filter: blur(12px);
+}
+
+.logo {
+font-size: 23px;
+font-weight: 800;
+letter-spacing: 1px;
+}
+
+.logo span,
+footer span {
+color: var(--gold);
+}
+
+.navbar {
+display: flex;
+gap: 25px;
+}
+
+.navbar a {
+font-size: 12px;
+color: #ddd;
+transition: .3s;
+position: relative;
+}
+
+.navbar a:hover,
+.navbar a.active {
+color: var(--gold);
+}
+
+.navbar a::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -7px;
+height: 2px;
+width: 0;
+background: var(--gold);
+transition: .3s;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+width: 100%;
+}
+
+.menu-toggle {
+display: none;
+background: none;
+border: none;
+color: white;
+font-size: 25px;
+cursor: pointer;
+}
+
+/* HERO */
+.hero {
+min-height: 570px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 35px;
+}
+
+.hero-content h5,
+.about-content h5,
+.section-heading h5 {
+color: var(--gold);
+letter-spacing: 3px;
+font-size: 12px;
+margin-bottom: 18px;
+}
+
+.hero-content h1 {
+font-size: clamp(38px, 5vw, 65px);
+line-height: 1.2;
+margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+color: var(--gold);
+}
+
+.hero-content h2 {
+font-size: 23px;
+font-weight: 500;
+color: #ddd;
+}
+
+.hero-content p {
+color: var(--grey);
+font-size: 14px;
+margin-top: 15px;
+max-width: 440px;
+line-height: 1.8;
+}
+
+.buttons {
+display: flex;
+gap: 15px;
+margin-top: 30px;
+}
+
+.btn {
+display: inline-block;
+padding: 12px 27px;
+border-radius: 30px;
+background: var(--gold);
+color: #17120a;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1px;
+transition: .3s;
+}
+
+.btn:hover {
+transform: translateY(-4px);
+background: #ffda88;
+}
+
+.btn.outline {
+background: transparent;
+border: 1px solid #777;
+color: white;
+}
+
+.btn.outline:hover {
+border-color: var(--gold);
+color: var(--gold);
+}
+
+.hero-image {
+display: flex;
+justify-content: center;
+align-items: end;
+}
+
+.hero-image img {
+width: 100%;
+max-width: 450px;
+height: 440px;
+object-fit: cover;
+object-position: top;
+border-radius: 45% 45% 5px 5px;
+filter: grayscale(10%);
+}
+
+/* ABOUT */
+.about {
+border-top: 1px solid #222;
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+align-items: center;
+gap: 70px;
+}
+
+.about-image img {
+width: 100%;
+max-width: 370px;
+height: 400px;
+object-fit: cover;
+border-radius: 15px;
+}
+
+.about-content h2 {
+font-size: 40px;
+margin-bottom: 15px;
+}
+
+.about-content > p {
+color: var(--grey);
+font-size: 13px;
+line-height: 1.9;
+margin-bottom: 25px;
+}
+
+.details p {
+margin: 12px 0;
+font-size: 13px;
+}
+
+.details strong {
+display: inline-block;
+width: 100px;
+}
+
+.about-content h3 {
+margin: 25px 0;
+font-size: 16px;
+}
+
+.about-content h3 span {
+color: var(--gold);
+font-size: 25px;
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+text-align: center;
+margin-bottom: 50px;
+}
+
+.section-heading h2 {
+font-size: 40px;
+}
+
+.section-heading p {
+color: var(--grey);
+font-size: 13px;
+margin-top: 12px;
+}
+
+/* SKILLS */
+.skills {
+border-top: 1px solid #222;
+}
+
+.skill-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 30px 45px;
+}
+
+.skill-title {
+display: flex;
+justify-content: space-between;
+font-size: 14px;
+margin-bottom: 10px;
+}
+
+.skill-title span:last-child {
+color: var(--gold);
+}
+
+.progress {
+width: 100%;
+height: 7px;
+background: #252525;
+border-radius: 20px;
+overflow: hidden;
+}
+
+.progress span {
+display: block;
+height: 100%;
+background: var(--gold);
+border-radius: 20px;
+}
+
+/* RESUME */
+.resume {
+border-top: 1px solid #222;
+}
+
+.resume-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 25px;
+}
+
+.resume-card {
+background: var(--card);
+padding: 30px;
+border: 1px solid #292929;
+border-radius: 12px;
+}
+
+.resume-card h4 {
+color: var(--gold);
+font-size: 12px;
+}
+
+.resume-card h3 {
+margin: 12px 0;
+}
+
+.resume-card p {
+color: var(--grey);
+font-size: 13px;
+margin-top: 10px;
+}
+
+/* SERVICES */
+.services,
+.projects,
+.blog {
+border-top: 1px solid #222;
+}
+
+.service-container,
+.project-container {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.service-card {
+padding: 30px;
+background: var(--card);
+border: 1px solid #292929;
+border-radius: 12px;
+transition: .3s;
+}
+
+.service-card:hover,
+.project-card:hover {
+transform: translateY(-8px);
+border-color: var(--gold);
+}
+
+.service-card h3 {
+color: var(--gold);
+font-size: 30px;
+}
+
+.service-card h2 {
+font-size: 19px;
+margin: 15px 0;
+}
+
+.service-card p,
+.project-card p {
+font-size: 13px;
+color: var(--grey);
+line-height: 1.7;
+}
+
+/* PROJECTS */
+.project-card {
+background: var(--card);
+border: 1px solid #292929;
+border-radius: 12px;
+overflow: hidden;
+transition: .3s;
+}
+
+.project-image {
+height: 180px;
+display: grid;
+place-items: center;
+font-size: 30px;
+font-weight: 700;
+color: var(--gold);
+background: linear-gradient(135deg, #30251a, #171717);
+}
+
+.project-card h3 {
+font-size: 17px;
+padding: 18px 18px 5px;
+}
+
+.project-card p {
+padding: 0 18px 22px;
+}
+
+/* CONTACT */
+.contact {
+border-top: 1px solid #222;
+}
+
+.contact-info {
+max-width: 600px;
+margin: auto;
+padding: 30px;
+background: var(--card);
+border: 1px solid #292929;
+border-radius: 12px;
+}
+
+.contact-info p {
+color: #ddd;
+font-size: 14px;
+margin: 15px 0;
+}
+
+.contact-info a {
+color: var(--gold);
+}
+
+/* FOOTER */
+footer {
+padding: 35px 6%;
+text-align: center;
+border-top: 1px solid #222;
+}
+
+footer h3 {
+font-size: 22px;
+}
+
+footer p {
+color: var(--grey);
+font-size: 12px;
+margin-top: 10px;
+}
+
+/* BACK TO TOP */
+.back-top {
+position: fixed;
+right: 25px;
+bottom: 25px;
+width: 45px;
+height: 45px;
+border: none;
+border-radius: 50%;
+background: var(--gold);
+color: black;
+font-size: 25px;
+cursor: pointer;
+opacity: 0;
+visibility: hidden;
+transition: .3s;
+}
+
+.back-top.show {
+opacity: 1;
+visibility: visible;
+}
+
+/* ANIMATIONS */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: .7s ease;
+}
+
+.reveal.show {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* TABLET */
+@media(max-width: 950px) {
+.navbar {
+gap: 12px;
+}
+
+.navbar a {  
+    font-size: 10px;  
+}  
+
+.section {  
+    width: 92%;  
+}
+
+}
+
+/* MOBILE */
+@media(max-width: 700px) {
+.header {
+padding: 15px 5%;
+}
+
+.menu-toggle {  
+    display: block;  
+}  
+
+.navbar {  
+    display: none;  
+    position: absolute;  
+    top: 75px;  
+    left: 0;  
+    width: 100%;  
+    background: #101010;  
+    flex-direction: column;  
+    padding: 20px 7%;  
+}  
+
+.navbar.open {  
+    display: flex;  
+}  
+
+.navbar a {  
+    font-size: 14px;  
+    padding: 8px 0;  
+}  
+
+.hero,  
+.about {  
+    grid-template-columns: 1fr;  
+    text-align: center;  
+    gap: 35px;  
+}  
+
+.hero-content p {  
+    margin-left: auto;  
+    margin-right: auto;  
+}  
+
+.buttons {  
+    justify-content: center;  
+}  
+
+.hero-image img {  
+    max-width: 320px;  
+    height: 350px;  
+}  
+
+.about-image img {  
+    max-width: 300px;  
+    height: 330px;  
+}  
+
+.about-content h2,  
+.section-heading h2 {  
+    font-size: 32px;  
+}  
+
+.skill-container,  
+.resume-container,  
+.service-container,  
+.project-container {  
+    grid-template-columns: 1fr;  
+}  
+
+.section {  
+    padding: 70px 0;  
+}
+
+}
+
+</style>  
+
+<link rel="stylesheet" href="style.css">  
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>  
+<body>  <header class="header">  
+    <a href="#home" class="logo">krishna<span>kunwar</span></a>  <button class="menu-toggle" aria-label="Toggle menu">☰</button>  
+
+<nav class="navbar">  
+    <a href="#home" class="active">Home</a>  
+    <a href="#about">About</a>  
+    <a href="#resume">Resume</a>  
+    <a href="#services">Services</a>  
+    <a href="#skills">Skills</a>  
+    <a href="#projects">Projects</a>  
+    <a href="#blog">My Blog</a>  
+    <a href="#contact">Contact</a>  
+</nav>
+
+</header>  <main>  <!-- HOME -->  
+<section class="hero section" id="home">  
+
+    <div class="hero-content">  
+        <h5>HELLO!</h5>  
+
+        <h1>I'm <span>krishna kunwar</span></h1>  
+
+        <h2>I<sup>st</sup> year stuent </h2><br>  
+        <h2> studying in mangalore institute of technology and engineering</h2>  
+
+        <p>  
+            I create modern, responsive and beautiful  
+            websites using the latest technologies.  
+        </p>  
+
+        <div class="buttons">  
+            <a href="#contact" class="btn">HIRE ME</a>  
+            <a href="#projects" class="btn outline">MY WORK</a>  
+        </div>  
+    </div>  
+
+    <div class="hero-image">  
+        <!-- Replace with your own photo -->  
+        <img src="https://raw.githubusercontent.com/kunwar1234ops/python-learning/bdc39dcf44281174702bebeb2a1dcc9b7ee121f3/IMG_20241028_192426__01__01.jpg"  
+             alt="profile photo">  
+    </div>  
+
+</section>  
+
+<!-- ABOUT -->  
+<section class="about section" id="about">  
+
+    <div class="about-image">  
+        <img src="https://raw.githubusercontent.com/kunwar1234ops/python-learning/bdc39dcf44281174702bebeb2a1dcc9b7ee121f3/IMG_20241028_192426__01__01.jpg"  
+             alt="Your portrait">  
+    </div>  
+
+    <div class="about-content">  
+        <h5>ABOUT ME</h5>  
+        <h2>About Me</h2>  
+
+        <p>  
+            I am a passionate web developer interested in  
+            designing and developing modern websites.  
+            I enjoy learning new technologies and solving  
+            programming problems.  
+        </p>  
+
+        <div class="details">  
+            <p><strong>name:</strong>krishna kunwar</p>  
+            <p><strong>Role:</strong> Web Developer</p>  
+            <p><strong>Location:</strong>manglore</p>  
+            <p><strong>Email:</strong>krishnakunwar9581@gmail.com</p>  
+            <p><strong>Skills:</strong> HTML, c</p>  
+        </div>  
+
+        <h3><span>05+</span> Projects Completed</h3>  
+
+        <a href="#contact" class="btn">CONTACT ME</a>  
+    </div>  
+
+</section>  
+
+<!-- SKILLS -->  
+<section class="skills section" id="skills">  
+
+    <div class="section-heading">  
+        <h5>MY EXPERIENCE</h5>  
+        <h2>My Skills</h2>  
+        <p>Technologies and tools I am learning and using.</p>  
+    </div>  
+
+    <div class="skill-container">  
+
+        <div class="skill">  
+            <div class="skill-title">  
+                <span>HTML5</span><span>90%</span>  
+            </div>  
+            <div class="progress"><span style="width:90%"></span></div>  
+        </div>  
+
+        <div class="skill">  
+            <div class="skill-title">  
+                <span>CSS3</span><span>10%</span>  
+            </div>  
+            <div class="progress"><span style="width:85%"></span></div>  
+        </div>  
+
+          
+            <div class="progress"><span style="width:70%"></span></div>  
+        </div>  
+
+        <div class="skill">  
+            <div class="skill-title">  
+                <span>C Programming</span><span>75%</span>  
+            </div>  
+            <div class="progress"><span style="width:75%"></span></div>  
+        </div>  
+
+        <div class="skill">  
+            <div class="skill-title">  
+                <span>Responsive Design</span><span>80%</span>  
+            </div>  
+            <div class="progress"><span style="width:80%"></span></div>  
+        </div>  
+
+        <div class="skill">  
+            <div class="skill-title">  
+                <span>Git & GitHub</span><span>65%</span>  
+            </div>  
+            <div class="progress"><span style="width:65%"></span></div>  
+        </div>  
+
+      
+</section>  
+
+<!-- RESUME -->  
+<section class="resume section" id="resume">  
+
+    <div class="section-heading">  
+        <h5>MY JOURNEY</h5>  
+        <h2>My Resume</h2>  
+    </div>  
+
+    <div class="resume-container">  
+
+        <div class="resume-card">  
+            <h4>2026 - PRESENT</h4>  
+            <h3>Bachelor's Degree</h3>  
+            <p>Computer Science Student</p>  
+            <p>Learning programming, web development and computer science fundamentals.</p>  
+        </div>  
+
+        <div class="resume-card">  
+            <h4>2025 - 2026</h4>  
+            <h3>Personal Learning</h3>  
+            <p>Programming Practice</p>  
+            <p>Practising coding and developing personal projects.</p>  
+        </div>  
+
+    </div>  
+</section>  
+
+<!-- SERVICES -->  
+<section class="services section" id="services">  
+
+    <div class="section-heading">  
+        <h5>WHAT I AM WORKING ON</h5>  
+        <h2>GOOD AT</h2>  
+    </div>  
+
+    <div class="service-container">  
+
+        <div class="service-card">  
+            <h3>01</h3>  
+            <h2>Web Design</h2>  
+            <p>Creating clean and attractive website designs.</p>  
+        </div>  
+
+        <div class="service-card">  
+            <h3>02</h3>  
+            <h2>Web Development</h2>  
+            <p>Building responsive websites using HTML, CSS and JavaScript., sloveing leetcode  question and working on dsa with language c</p>  
+        </div>  
+
+        <div class="service-card">  
+            <h3>03</h3>  
+            <h2>Frontend Design</h2>  
+            <p>Creating user-friendly website interfaces.</p>  
+        </div>  
+
+    </div>  
+</section>  
+
+<!-- PROJECTS -->  
+<section class="projects section" id="projects">  
+
+    <div class="section-heading">  
+        <h5>MY RECENT WORK</h5>  
+        <h2>My Projects</h2>  
+    </div>  
+
+    <div class="project-container">  
+
+        <div class="project-card">  
+            <div class="project-image">PROJECT 01</div>  
+            <h3>Food Delivery Website</h3>  
+            <p>Portfolio</p>  
+        </div>  
+
+        <div class="project-card">  
+            <div class="project-image">PROJECT 02</div>  
+            <h3>Portfolio Website</h3>  
+            <p>A personal website to showcase my skills.</p>  
+        </div>  
+
+        <div class="project-card">  
+            <div class="project-image">PROJECT 03</div>  
+            <h3></h3>  
+            <p>An interactive application using JavaScript.</p>  
+        </div>  
+
+    </div>  
+</section>  
+
+<!-- BLOG -->  
+<section class="blog section" id="blog">  
+    <div class="section-heading">  
+        <h5>MY ARTICLES</h5>  
+        <h2>My Blog</h2>  
+        <p>Coming soon! I'll share my coding journey here.</p>  
+    </div>  
+</section>  
+
+<!-- CONTACT -->  
+<section class="contact section" id="contact">  
+
+    <div class="section-heading">  
+        <h5>GET IN TOUCH</h5>  
+        <h2>Contact Me</h2>  
+        <p>Let's connect and discuss new opportunities.</p>  
+    </div>  
+
+    <div class="contact-info">  
+        <p>Email: krishnakunwar9581@gmail.com</p>  
+        <p>Location: BANGLORE</p>  
+        <P>college: manglore</P>  
+        <p>GitHub: <a href=""></a></p>  
+        <p>LinkedIn: linkedin.com/in/krishna-kunwar-405a91435<a href="linkedin.com/in/krishna-kunwar-405a91435"></a></p>  
+    </div>  
+
+</section>
+
+</main>  <footer>  
+    <h3>krishna<span>kunwar</span></h3>  
+    <p>© 2026 krishna kunwar. All Rights Reserved.</p>  
+</footer>  <button class="back-top" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>  </body>  
+</html>  
